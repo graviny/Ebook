@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 밤 모드: 잉크와 종이를 뒤집는다 -->
+    <color name="ink">#FAF9F5</color>
+    <color name="paper">#141413</color>
+    <color name="on_ink">#141413</color>
+    <color name="ink_muted">#99FAF9F5</color>
+    <color name="line">#1FFAF9F5</color>
+    <color name="highlight">#2EFAF9F5</color>
+</resources>

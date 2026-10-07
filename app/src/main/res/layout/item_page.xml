@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- paginate()가 이 뷰의 글꼴/줄간격 설정을 그대로 읽어 계산한다.
+     breakStrategy=simple: 페이지 중간부터 그려도 줄바꿈이 전체 계산과 같게 유지됨 -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:breakStrategy="simple"
+    android:hyphenationFrequency="none"
+    android:includeFontPadding="false"
+    android:lineSpacingMultiplier="1.5"
+    android:padding="24dp"
+    android:textColor="?android:attr/textColorPrimary"
+    android:textSize="18sp" />

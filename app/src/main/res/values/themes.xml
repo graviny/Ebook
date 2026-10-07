@@ -1,0 +1,98 @@
+<resources>
+    <!-- 색·모양은 anthropic-DESIGN.md를 따른다. 밤 모드는 values-night/colors.xml에서 색만 뒤집는다 -->
+    <style name="Base.Theme.Ebook" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ink</item>
+        <item name="colorOnPrimary">@color/on_ink</item>
+        <item name="colorPrimaryContainer">@color/highlight</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/on_ink</item>
+        <item name="colorSecondaryContainer">@color/highlight</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorSurfaceContainerLowest">@color/paper</item>
+        <item name="colorSurfaceContainerLow">@color/paper</item>
+        <item name="colorSurfaceContainer">@color/paper</item>
+        <item name="colorSurfaceContainerHigh">@color/paper</item>
+        <item name="colorSurfaceContainerHighest">@color/paper</item>
+        <item name="colorOutline">@color/ink</item>
+        <item name="colorOutlineVariant">@color/line</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="materialButtonStyle">@style/Widget.Ebook.Button</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Ebook.Large</item>
+    </style>
+
+    <style name="Theme.Ebook" parent="Base.Theme.Ebook" />
+
+    <!-- 시트·다이얼로그 모서리 (radius lg) -->
+    <style name="Shape.Ebook.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- 기본 버튼: 잉크 바탕 + 흰 글자, 모서리 8dp (radius sm) -->
+    <style name="Widget.Ebook.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">8dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- 나만 보기 / 전체 공개 선택 버튼: 선택되면 잉크로 채운다 -->
+    <style name="Widget.Ebook.Toggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">8dp</item>
+        <item name="strokeColor">@color/ink</item>
+        <item name="backgroundTint">@color/toggle_bg</item>
+        <item name="android:textColor">@color/toggle_text</item>
+    </style>
+
+    <style name="Text.Ebook.Display" parent="">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">1.1</item>
+    </style>
+
+    <style name="Text.Ebook.Title" parent="">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- 마이페이지의 책 제목 구분선 -->
+    <style name="Text.Ebook.Section" parent="">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+
+    <style name="Text.Ebook.Body" parent="">
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+
+    <style name="Text.Ebook.Caption" parent="">
+        <item name="android:textColor">@color/ink_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingMultiplier">1.4</item>
+    </style>
+
+    <!-- 답글/수정/삭제: 글자는 작아도 누르는 영역은 44dp 이상 (DESIGN.md 접근성) -->
+    <style name="Text.Ebook.Action" parent="Text.Ebook.Caption">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+</resources>

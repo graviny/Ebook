@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Ebook"
+rootProject.name = "READD"
 include(":app")

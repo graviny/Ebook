@@ -38,15 +38,13 @@
         android:paddingEnd="88dp"
         android:text="문장을 눌러 감상을 남기고 볼 수 있어요. 끄면 책만 읽어요." />
 
-    <com.google.android.material.materialswitch.MaterialSwitch
-        android:id="@+id/othersSwitch"
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:minHeight="48dp"
+        android:layout_marginTop="24dp"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:text="다른 독자의 감상 보기"
+        android:text="누구의 감상을 볼까요"
         android:textColor="@color/ink"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -56,6 +54,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="24dp"
-        android:paddingEnd="88dp"
-        android:text="전체 공개된 다른 독자의 감상을 함께 봐요. 스포일러가 걱정되면 꺼 두세요." />
+        android:paddingEnd="24dp"
+        android:text="다른 사람의 감상은 전체 공개된 것만 보여요. 스포일러가 걱정되면 '내 감상만'을 고르세요." />
+
+    <!-- 내 감상만 / 독서모임(모임마다 하나) / 모든 독자 — 코드에서 채움 -->
+    <RadioGroup
+        android:id="@+id/scopeGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="24dp" />
+
+    <TextView
+        android:id="@+id/clubHint"
+        style="@style/Text.Ebook.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:text="독서모임은 서재 오른쪽 위 모임 아이콘에서 만들거나 초대 코드로 참여할 수 있어요."
+        android:visibility="gone" />
 </LinearLayout>

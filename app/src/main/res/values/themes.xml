@@ -43,6 +43,15 @@
         <item name="android:textSize">15sp</item>
     </style>
 
+    <!-- 보조 버튼: 종이 바탕 + 잉크 테두리 -->
+    <style name="Widget.Ebook.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">8dp</item>
+        <item name="strokeColor">@color/ink</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
     <!-- 나만 보기 / 전체 공개 선택 버튼: 선택되면 잉크로 채운다 -->
     <style name="Widget.Ebook.Toggle" parent="Widget.Material3.Button.OutlinedButton">
         <item name="cornerRadius">8dp</item>

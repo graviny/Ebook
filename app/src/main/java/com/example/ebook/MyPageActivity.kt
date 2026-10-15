@@ -33,7 +33,10 @@ class MyPageActivity : AppCompatActivity() {
         super.onResume()
         // 책 txt가 바뀌어 문장이 없어진 감상은 책에서처럼 건너뛴다
         val mine = db.commentsBy(user.email).filter { sentenceText(it) != null }
-        val myIds = mine.map { it.id }.toSet()
+        // 지금 읽기 설정(보기 범위)으로 책에서 보이는 댓글 — 리더와 같은 조회를 쓴다
+        val scope = session.scope
+        val visible = mine.map { it.book }.distinct()
+            .flatMap { db.comments(it, user.email, scope) }.map { it.id }.toSet()
         findViewById<TextView>(R.id.stats).text =
             "감상 ${mine.count { it.parent == null }}개 · 답글 ${mine.count { it.parent != null }}개"
         findViewById<View>(R.id.empty).isVisible = mine.isEmpty()
@@ -44,8 +47,8 @@ class MyPageActivity : AppCompatActivity() {
         mine.groupBy { it.book }.forEach { (file, comments) ->
             list.addView(TextView(this, null, 0, R.style.Text_Ebook_Section).apply { text = books.getValue(file).title })
             comments.forEach {
-                // 남의 감상에 단 답글은 '다른 독자의 감상 보기'를 꺼 두면 책에서 안 보인다
-                val hidden = it.parent != null && it.parent !in myIds && !session.othersOn
+                // 남의 감상에 단 답글은 보기 범위 밖이면 원래 감상째 책에서 안 보인다
+                val hidden = it.parent != null && it.parent !in visible
                 list.addView(itemView(list, it, hidden))
             }
         }

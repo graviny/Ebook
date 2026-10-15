@@ -12,10 +12,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
@@ -25,6 +27,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.radiobutton.MaterialRadioButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
@@ -121,7 +124,7 @@ class ReaderActivity : AppCompatActivity() {
 
     private fun reloadComments() {
         comments = if (!session.commentsOn) emptyList()
-        else db.comments(book.file, user.email, session.othersOn)
+        else db.comments(book.file, user.email, session.scope)
             // txt를 고쳐서 없어진 문장에 달린 댓글은 건너뛴다
             .filter { book.chapters.getOrNull(it.chapter)?.sentences?.getOrNull(it.sentence) != null }
         refreshPages()
@@ -342,17 +345,36 @@ class ReaderActivity : AppCompatActivity() {
     private fun showSettings() {
         val v = layoutInflater.inflate(R.layout.sheet_settings, null)
         val commentsSwitch = v.findViewById<MaterialSwitch>(R.id.commentsSwitch)
-        val othersSwitch = v.findViewById<MaterialSwitch>(R.id.othersSwitch)
+        val scopeGroup = v.findViewById<RadioGroup>(R.id.scopeGroup)
+
+        // 보기 범위: 내 감상만 / 내가 들어간 독서모임마다 하나씩 / 모든 독자
+        val clubs = db.clubsOf(user.email)
+        val choices = listOf(Scope.Mine to "내 감상만") +
+            clubs.map { Scope.Club(it.id) to "독서모임 · ${it.name} (${it.members.size}명)" } +
+            (Scope.Everyone to "모든 독자")
+        val ids = choices.associate { (scope, label) ->
+            val radio = MaterialRadioButton(this).apply {
+                id = View.generateViewId()
+                text = label
+                textSize = 15f
+                minHeight = (48 * resources.displayMetrics.density).toInt()
+            }
+            scopeGroup.addView(radio)
+            radio.id to scope
+        }
+        scopeGroup.check(ids.entries.firstOrNull { it.value == session.scope }?.key ?: ids.keys.first())
+        v.findViewById<View>(R.id.clubHint).isVisible = clubs.isEmpty()
+
+        fun enableScope(on: Boolean) = scopeGroup.children.forEach { it.isEnabled = on }
         commentsSwitch.isChecked = session.commentsOn
-        othersSwitch.isChecked = session.othersOn
-        othersSwitch.isEnabled = session.commentsOn
+        enableScope(session.commentsOn)
         commentsSwitch.setOnCheckedChangeListener { _, on ->
             session.commentsOn = on
-            othersSwitch.isEnabled = on
+            enableScope(on)
             reloadComments()
         }
-        othersSwitch.setOnCheckedChangeListener { _, on ->
-            session.othersOn = on
+        scopeGroup.setOnCheckedChangeListener { _, id ->
+            session.scope = ids.getValue(id)
             reloadComments()
         }
         BottomSheetDialog(this).apply { setContentView(v) }.show()

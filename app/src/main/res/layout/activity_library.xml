@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
+    <!-- 제목 줄: 서재 + 독서모임·마이페이지·로그아웃 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -12,29 +13,22 @@
         android:orientation="horizontal"
         android:paddingStart="24dp"
         android:paddingTop="24dp"
-        android:paddingEnd="12dp"
-        android:paddingBottom="8dp">
+        android:paddingEnd="12dp">
 
-        <LinearLayout
+        <TextView
+            style="@style/Text.Ebook.Display"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:text="서재" />
 
-            <TextView
-                style="@style/Text.Ebook.Display"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="서재" />
-
-            <TextView
-                android:id="@+id/greeting"
-                style="@style/Text.Ebook.Caption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textSize="14sp" />
-        </LinearLayout>
+        <ImageButton
+            android:id="@+id/clubs"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="독서모임"
+            android:src="@drawable/ic_group" />
 
         <ImageButton
             android:id="@+id/myPage"
@@ -52,6 +46,17 @@
             android:contentDescription="로그아웃"
             android:src="@drawable/ic_logout" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/greeting"
+        style="@style/Text.Ebook.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp"
+        android:textSize="14sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/books"

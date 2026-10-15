@@ -24,10 +24,10 @@ class Session(context: Context) {
         get() = prefs.getBoolean("$email.commentsOn", true)
         set(on) = prefs.edit { putBoolean("$email.commentsOn", on) }
 
-    /** 다른 독자의 전체 공개 댓글 보기. 스포일러가 걱정되면 끈다 */
-    var othersOn: Boolean
-        get() = prefs.getBoolean("$email.othersOn", false)
-        set(on) = prefs.edit { putBoolean("$email.othersOn", on) }
+    /** 누구의 감상까지 볼지: 내 감상만(기본, 스포일러 방지) / 독서모임 / 모든 독자 */
+    var scope: Scope
+        get() = Scope.decode(prefs.getString("$email.scope", null))
+        set(s) = prefs.edit { putString("$email.scope", s.encode()) }
 
     /** 이어 읽기: 페이지 번호가 아니라 (챕터, 글자 위치) */
     fun position(book: String) =

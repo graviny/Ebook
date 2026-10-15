@@ -23,6 +23,9 @@ class LibraryActivity : AppCompatActivity() {
         findViewById<View>(R.id.main).padForSystemBars()
 
         findViewById<TextView>(R.id.greeting).text = "${user.name}님, 오늘은 어떤 문장에 머물까요?"
+        findViewById<View>(R.id.clubs).setOnClickListener {
+            startActivity(Intent(this, ClubsActivity::class.java))
+        }
         findViewById<View>(R.id.myPage).setOnClickListener {
             startActivity(Intent(this, MyPageActivity::class.java))
         }

@@ -69,14 +69,14 @@
             android:textSize="11sp" />
     </LinearLayout>
 
-    <!-- 다른 독자의 감상에 단 답글인데, 다른 독자 감상 보기가 꺼져 있을 때 -->
+    <!-- 다른 독자의 감상에 단 답글인데, 그 감상이 지금 보기 범위 밖일 때 -->
     <TextView
         android:id="@+id/hint"
         style="@style/Text.Ebook.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="읽기 설정에서 '다른 독자의 감상 보기'를 켜야 책에서도 보여요."
+        android:text="읽기 설정의 '누구의 감상을 볼까요'에서 원래 감상을 쓴 사람이 포함되도록 고르면 책에서도 보여요."
         android:textSize="11sp"
         android:visibility="gone" />
 </LinearLayout>

@@ -1,6 +1,7 @@
 package com.example.ebook
 
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
@@ -18,6 +19,8 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 시연용 계정·모임·감상 (디버그 빌드에서만, 처음 한 번)
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) seedDemo(db)
         if (session.user != null) return openLibrary()  // 이미 로그인돼 있으면 바로 서재로
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)

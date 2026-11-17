@@ -161,7 +161,7 @@ class AppDb private constructor(context: Context) : SQLiteOpenHelper(context, "e
             args,
         ).use { c -> buildList { while (c.moveToNext()) add(c.toComment()) } }
 
-    fun addComment(book: String, chapter: Int, sentence: Int, parent: Long?, author: String, text: String, isPublic: Boolean) {
+    fun addComment(book: String, chapter: Int, sentence: Int, parent: Long?, author: String, text: String, isPublic: Boolean): Long =
         writableDatabase.insert("comments", null, ContentValues().apply {
             put("book", book)
             put("chapter", chapter)
@@ -172,7 +172,6 @@ class AppDb private constructor(context: Context) : SQLiteOpenHelper(context, "e
             put("public", isPublic)
             put("created", System.currentTimeMillis())
         })
-    }
 
     // 수정·삭제는 WHERE author = ? 로 본인 댓글만 바뀐다
 
